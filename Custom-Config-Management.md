@@ -23,7 +23,7 @@ The second method **replaceProfileValues()** accepts a Map of type <String, Valu
 * The keys and their corresponding values fetched from the custom config server are given to this method as input.
 * This method is used to replace the values of the corresponding keys in the final bw.substvar file that is used to provide the profile values to the BW application.
 
-The values of the keys to be fetched are hardcoded in this sample and will be replaced by the user values fetched from the custom config server.
+The value of the keys to be fetched are hardcoded in this sample as shown below in the snippet and will be replaced by the user values fetched from the custom config server. 
 
 [[images/CCM.png]]
 
