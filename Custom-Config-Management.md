@@ -50,8 +50,7 @@ The value of the keys to be fetched are hardcoded in this sample as shown below 
 		        }
 		      catch (IOException e)
 		      {
-		        System.err.println("Unable to fetch values from config server due to error: " + 
-		        e.getMessage());
+		        System.err.println("Unable to fetch values from config server due to error: " + e.getMessage());
 		      }
 		     ProfileResolverHelper.replaceProfileValues(tmpMap);
 		   }
