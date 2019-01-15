@@ -31,6 +31,6 @@ Once the code to connect to the config server and the code for retrieving the va
 
 The next step is to make changes in the setup.sh script present in the scripts folder in the location where bwce-docker repo is cloned.
 
-Go to line number 419 in the **setup.sh** script. The classpath for java is defined here. Add the name of the new package with the custom config management code in the classpath and also replace the name of the main class with the newly created main class .i.e. if the name of the previous main class was Resolver and was accessed as com.tibco.bwce.profile.resolver.Resolver, then replace the name of the main class Resolver with the new main class CustomConfigManagement as com.tibco.bwce.profile.sample.CustomConfigManagement in the docker script setup.sh.
+Go to the section where the classpath for java is defined. Add the name of the new package with the custom config management code in the classpath and also replace the name of the main class with the newly created main class .i.e. if the name of the previous main class was Resolver and was accessed as com.tibco.bwce.profile.resolver.Resolver, then replace the name of the main class Resolver with the new main class CustomConfigManagement as com.tibco.bwce.profile.sample.CustomConfigManagement in the docker script setup.sh.
 
 Save the changes made and use the new runtime zip and the new setup.sh script to deploy applications on docker and connect to a custom config server of your choice.
