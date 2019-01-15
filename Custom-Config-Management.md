@@ -1,4 +1,4 @@
-# Steps to writing Custom Config Management code
+# Using Custom Config Management with BWCE
 Open the Bussiness Works (BW) studio. Go to file and select the plug-in project from the list. Provide it a suitable name e.g. **com.tibco.bwce.profile.sample** in this case. After the project is created successfully, right click on the src folder of the project to create a new package e.g. com.tibco.bwce.profile.sample and right-click on this package to create a new Java class e.g. **CustomConfigManagement** with the main method. Import **com.tibco.bwce.profile.resolver** package in this class and write the custom config management code here with the help of the helper class.
 
 [[images/CustomConfigSample.PNG]]
