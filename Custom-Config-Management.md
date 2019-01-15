@@ -3,8 +3,6 @@ Open the Bussiness Works (BW) studio. Go to file and select the plug-in project 
 
 [[images/CustomConfigSample.PNG]]
 
-
-
 The helper class that is provided in the package com.tibco.bwce.profile.resolver for the users is called **ProfileResolverHelper**.
 This class has two methods: 
 * **getKeysForConfig()** 
