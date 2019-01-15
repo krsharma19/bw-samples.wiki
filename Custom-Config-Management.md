@@ -19,8 +19,16 @@ The second method **replaceProfileValues()** accepts a Map of type <String, Valu
 * Import the static class **Value** and enum **Type** from the package com.tibco.bwce.profile.resolver in the new class i.e. CustomConfigManagement in this case.
 * The type of Value in the method replaceProfileValues() is defined by the Value class in the package com.tibco.bwce.profile.resolver
 * The enum Type defined in the package com.tibco.bwce.profile.resolver defines three Type of values: ENV, SYSPROP and APPCONFIG where ENV means that the value is an environment variable, SYSPROP means the value is a system property and APPCONFIG  means that the value is an application configuration.
-*	The static class Value has two reference variables called **value** and **type** that are used to define the value and its corresponding type (as mentioned above in enum).
+* The static class Value has two reference variables called **value** and **type** that are used to define the value and its corresponding type (as mentioned above in enum).
 * The keys and their corresponding values fetched from the custom config server are given to this method as input.
 * This method is used to replace the values of the corresponding keys in the final bw.substvar file that is used to provide the profile values to the BW application.
 
 The values of the keys to be fetched are hardcoded in this sample and will be replaced by the user values fetched from the custom config server.
+
+Once the code to connect to the config server and the code for retrieving the values of the corresponding keys is ready, create a JAR out of this package. Unzip the runtime zip for bwce 2.4.2 and then go to tibco.home/bwce/2.4/system/shared. Add here, the JAR with the custom config management code i.e. com.tibco.bwce.profile.sample.*.jar in this case. Once the JAR is added in the runtime zip, zip it back. 
+
+The next step is to make changes in the setup.sh script present in the scripts folder in the location where bwce-docker repo is cloned.
+
+Go to line number 419 in the **setup.sh** script. The classpath for java is defined here. Add the name of the new package with the custom config management code in the classpath and also replace the name of the main class with the newly created main class .i.e. if the name of the previous main class was Resolver and was accessed as com.tibco.bwce.profile.resolver.Resolver, then replace the name of the main class Resolver with the new main class CustomConfigManagement as com.tibco.bwce.profile.sample.CustomConfigManagement in the docker script setup.sh.
+
+Save the changes made and use the new runtime zip and the new setup.sh script to deploy applications on docker and connect to a custom config server of your choice.
