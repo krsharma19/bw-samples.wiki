@@ -25,7 +25,37 @@ The second method **replaceProfileValues()** accepts a Map of type <String, Valu
 
 The value of the keys to be fetched are hardcoded in this sample as shown below in the snippet and will be replaced by the user values fetched from the custom config server. 
 
-[[images/CCM.png]]
+`public class CustomConfigManagement {
+	public CustomConfigManagement() {}
+		  
+		  public static void main(String[] args) throws Exception {
+			  String message = "Message from config server";
+			  Map<String, Value> tokenMap = new HashMap<String, Value>();
+			  tokenMap.put("Message", new Value(message, Type.APPCONFIG));
+			  Map<String, Value> tmpMap = new HashMap<String, Value>();
+			  try
+			  {
+		      Iterator<String> il = ProfileResolverHelper.getKeysForConfig().iterator();
+		      Iterator<Map.Entry<String, Value>> im; 
+		      for (;il.hasNext();im.hasNext())
+		      {
+		        String s = (String)il.next();
+		        im = tokenMap.entrySet().iterator();
+		        Map.Entry<String, Value> entry = (Map.Entry<String, Value>)im.next();
+		        if (((String)entry.getKey()).equals(s)) {
+		          tmpMap.put((String)entry.getKey(), (Value)entry.getValue());
+		          System.out.println(tmpMap);
+		        }
+		      }
+		    }
+		    catch (IOException e)
+		    {
+		      System.err.println("Unable to fetch values from config server due to error: " + 
+		        e.getMessage());
+		    }
+		    ProfileResolverHelper.replaceProfileValues(tmpMap);
+		  }
+}`
 
 Once the code to connect to the config server and the code for retrieving the values of the corresponding keys is ready, create a JAR out of this package. Unzip the runtime zip for bwce 2.4.2 and then go to tibco.home/bwce/2.4/system/shared. Add here, the JAR with the custom config management code i.e. com.tibco.bwce.profile.sample.*.jar in this case. Once the JAR is added in the runtime zip, zip it back. 
 
