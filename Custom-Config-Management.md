@@ -25,7 +25,7 @@ The second method **replaceProfileValues()** accepts a Map of type <String, Valu
 
 The value of the keys to be fetched are hardcoded in this sample as shown below in the snippet and will be replaced by the user values fetched from the custom config server. 
 
-![](images/CCM.png)
+[[images/CCM.png]]
 
 Once the code to connect to the config server and the code for retrieving the values of the corresponding keys is ready, create a JAR out of this package. Unzip the runtime zip for bwce 2.4.2 and then go to tibco.home/bwce/2.4/system/shared. Add here, the JAR with the custom config management code i.e. com.tibco.bwce.profile.sample.*.jar in this case. Once the JAR is added in the runtime zip, zip it back. 
 
