@@ -36,24 +36,24 @@ The value of the keys to be fetched are hardcoded in this sample as shown below 
 			  Map<String, Value> tmpMap = new HashMap<String, Value>();
 			  try
 			  {
-		      Iterator<String> il = ProfileResolverHelper.getKeysForConfig().iterator();
-		      Iterator<Map.Entry<String, Value>> im; 
-		      for (;il.hasNext();im.hasNext())
-		      {
-		        String s = (String)il.next();
-		        im = tokenMap.entrySet().iterator();
-		        Map.Entry<String, Value> entry = (Map.Entry<String, Value>)im.next();
-		        if (((String)entry.getKey()).equals(s)) {
-		          tmpMap.put((String)entry.getKey(), (Value)entry.getValue());
-		          System.out.println(tmpMap);
-		        }
-		      }
-		    }
-		    catch (IOException e)
-		    {
-		      System.err.println("Unable to fetch values from config server due to error: " + 
-		        e.getMessage());
-		    }
+		            Iterator<String> il = ProfileResolverHelper.getKeysForConfig().iterator();
+		            Iterator<Map.Entry<String, Value>> im; 
+		            for (;il.hasNext();im.hasNext())
+		           {
+		            String s = (String)il.next();
+		            im = tokenMap.entrySet().iterator();
+		            Map.Entry<String, Value> entry = (Map.Entry<String, Value>)im.next();
+		            if (((String)entry.getKey()).equals(s)) {
+		             tmpMap.put((String)entry.getKey(), (Value)entry.getValue());
+		             System.out.println(tmpMap);
+		         }
+		       }
+		     }
+		     catch (IOException e)
+		     {
+		       System.err.println("Unable to fetch values from config server due to error: " + 
+		       e.getMessage());
+		     }
 		    ProfileResolverHelper.replaceProfileValues(tmpMap);
 		  }
 }
