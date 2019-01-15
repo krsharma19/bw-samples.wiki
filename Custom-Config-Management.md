@@ -46,16 +46,16 @@ The value of the keys to be fetched are hardcoded in this sample as shown below 
 		            if (((String)entry.getKey()).equals(s)) {
 		             tmpMap.put((String)entry.getKey(), (Value)entry.getValue());
 		             System.out.println(tmpMap);
+		           }
 		         }
 		       }
-		     }
-		     catch (IOException e)
-		     {
-		       System.err.println("Unable to fetch values from config server due to error: " + 
-		       e.getMessage());
-		     }
-		    ProfileResolverHelper.replaceProfileValues(tmpMap);
-		  }
+		      catch (IOException e)
+		      {
+		        System.err.println("Unable to fetch values from config server due to error: " + 
+		        e.getMessage());
+		      }
+		     ProfileResolverHelper.replaceProfileValues(tmpMap);
+		   }
 }
 ```
 
